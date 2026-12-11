@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>전국 웨딩박람회 일정 모음</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-soft: #F3ECE2;
+    --text: #2B2623;
+    --text-muted: #766D65;
+    --accent: #A67C52;
+    --accent-dark: #8A623B;
+    --accent-soft: #EFE5D8;
+    --border: #E8DFD3;
+    --badge-hot: #B84A39;
+    --badge-hot-bg: #FCECE9;
+    --shadow: 0 4px 16px rgba(43, 38, 35, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1816;
+      --surface: #25211E;
+      --surface-soft: #2E2925;
+      --text: #F2ECE4;
+      --text-muted: #A99E93;
+      --accent: #C9A27A;
+      --accent-dark: #D8B692;
+      --accent-soft: #362E27;
+      --border: #38322D;
+      --badge-hot: #F08A78;
+      --badge-hot-bg: #3D231F;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 22px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero h1 {
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 24px;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .disclosure {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .date-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .region-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .region-strip::-webkit-scrollbar { display: none; }
+  .region-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .region-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .count-line {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 12px 2px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hero { padding: 32px 30px 26px; }
+    .hero h1 { font-size: 28px; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .card.is-hidden {
+    display: none;
+  }
+  .card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+  }
+  .badge.date {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+  }
+  .badge.notice {
+    background: var(--badge-hot-bg);
+    color: var(--badge-hot);
+  }
+  .card h2 {
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 600;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .meta strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .cta {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--accent);
+    color: #FFFFFF;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .empty {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    font-size: 14px;
+  }
+  .empty.show {
+    display: block;
+  }
+  .footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="hero-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+      2026년 12월 웨딩박람회 · 스드메 · 허니문
+    </div>
+    <h1>이번 주 · 다음 주 전국 웨딩박람회 일정</h1>
+    <p>취소되거나 장소가 바뀐 곳은 제외하고, 이번 주말과 다음 주에 실제로 열리는 박람회만 지역별로 정리했어요. 원하는 지역을 골라 무료 초대장을 바로 신청할 수 있습니다.</p>
+    <div class="disclosure">
+      안내: 이 페이지의 박람회 신청 링크를 통해 상담을 진행하실 경우 작성자에게 소정의 수수료가 지급됩니다.
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="date-tabs" id="dateTabs">
+      <button class="tab-btn active" data-date="all">전체 일정</button>
+      <button class="tab-btn" data-date="1212">12.12(토)~13(일)</button>
+      <button class="tab-btn" data-date="1219">12.19(토)~20(일)</button>
+    </div>
+    <div class="region-strip" id="regionTabs">
+      <button class="region-btn active" data-region="all">전체 지역</button>
+      <button class="region-btn" data-region="서울">서울</button>
+      <button class="region-btn" data-region="인천·경기">인천·경기</button>
+      <button class="region-btn" data-region="대전·충청">대전·충청</button>
+      <button class="region-btn" data-region="광주·전라">광주·전라</button>
+      <button class="region-btn" data-region="대구·강원·제주">대구·강원·제주</button>
+    </div>
+  </section>
+
+  <p class="count-line" id="countLine">총 24개의 박람회</p>
+  <main class="grid" id="fairGrid">
+    <article class="card" data-date="1212" data-region="서울">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩·혼수·스드메</span></div>
+        <h2>세텍 웨딩 페어</h2>
+        <div class="meta"><div>장소: <strong>서울 학여울역 SETEC</strong></div><div>스드메·혼수 비교 인기</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/planon52/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="서울">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">대형 웨딩박람회</span></div>
+        <h2>하우투 대형 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>서울 학여울역 SETEC 2층</strong></div><div>웨딩홀·스드메·예물 한자리 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/howto01/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="서울">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>서울 잠실 웨딩크라우드</h2>
+        <div class="meta"><div>장소: <strong>서울 잠실</strong></div><div>강남·잠실권 웨딩홀·스드메 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/wedingcrowd121/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="서울">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">허니문</span></div>
+        <h2>잠실 롯데백화점 허니문페어</h2>
+        <div class="meta"><div>장소: <strong>서울 잠실 롯데백화점</strong></div><div>신혼여행 특전·리조트 비교</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/theshirleyweddingH05/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span><span class="badge notice">장소 변경 반영</span></div>
+        <h2>아베르웨딩 인천 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>인천 LG전자베스트샵 부평구청점</strong></div><div>인천 주요 웨딩홀·스드메 프로모션</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/arvewedding01/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>수원 스타필드 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>경기 수원 스타필드</strong></div><div>수원·용인권 웨딩 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/wedingcrowd119/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">허니문</span></div>
+        <h2>수원컨벤션 허니문 박람회</h2>
+        <div class="meta"><div>장소: <strong>경기 수원컨벤션센터</strong></div><div>허니문 단독 특전 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/howto02/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>부천 웨딩크라우드</h2>
+        <div class="meta"><div>장소: <strong>경기 부천</strong></div><div>부천·인천 인근 맞춤 견적</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/wedingcrowd120/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩·스드메</span></div>
+        <h2>일산 더셜리 웨딩페어</h2>
+        <div class="meta"><div>장소: <strong>경기 일산</strong></div><div>고양·일산권 스드메·예식 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/theshirleywedding13/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩·스드메</span></div>
+        <h2>하남 더셜리 웨딩페어</h2>
+        <div class="meta"><div>장소: <strong>경기 하남</strong></div><div>하남·강동권 웨딩 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/theshirleywedding15/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>평택 AK 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>경기 평택 AK플라자</strong></div><div>평택·안성권 웨딩·혼수 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/wedingcrowd116/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="대전·충청">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span><span class="badge notice">장소 변경 반영</span></div>
+        <h2>천안365 다이렉트 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>충남 천안 LG베스트샵 북천안본점</strong></div><div>천안·아산권 다이렉트 견적</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/objetWed04/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="대전·충청">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>대전 원트웨딩 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>대전</strong></div><div>대전권 웨딩홀·스드메 패키지</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/wantwedfair10/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="대전·충청">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">허니문</span></div>
+        <h2>대전 플래닛투어 DCC 신혼여행박람회</h2>
+        <div class="meta"><div>장소: <strong>대전 DCC</strong></div><div>신혼여행지 맞춤 견적</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/planittour04/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="광주·전라">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>광주 유스퀘어 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>광주 유스퀘어</strong></div><div>광주·전남 인기 홀·스드메 비교</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/knockWed04/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="대구·강원·제주">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>대구연웨딩 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>대구</strong></div><div>대구권 웨딩홀·드레스 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/yeonwedding02/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="대구·강원·제주">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>원주 원트웨딩 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>강원 원주</strong></div><div>강원권 스드메·웨딩홀 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/wantwedfair05/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1212" data-region="대구·강원·제주">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.12(토)~13(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>제주 아뜰리에벨라 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>제주</strong></div><div>제주 웨딩·스냅·드레스 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/atelierbella01/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1219" data-region="서울">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.19(토)~20(일)</span><span class="badge">웨딩홀</span></div>
+        <h2>세텍 웨딩홀 페어</h2>
+        <div class="meta"><div>장소: <strong>서울 학여울역 SETEC</strong></div><div>서울 주요 웨딩홀 잔여타임·견적</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/planon53/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1219" data-region="서울">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.19(토)~20(일)</span><span class="badge">허니문</span></div>
+        <h2>세텍 허니문 페어</h2>
+        <div class="meta"><div>장소: <strong>서울 학여울역 SETEC</strong></div><div>인기 휴양지·유럽 허니문 비교</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/planon54/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1219" data-region="서울">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.19(토)~20(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>웨딩더하기 영등포웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>서울 영등포</strong></div><div>서남권 웨딩홀·스드메 특전</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/weddingplus12/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1219" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.19(토)~20(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>수원 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>경기 수원컨벤션센터 1층</strong></div><div>경기 남부 최대 규모 웨딩 상담</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/revewedding02/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1219" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.19(토)~20(일)</span><span class="badge">허니문</span></div>
+        <h2>수원 허니문박람회</h2>
+        <div class="meta"><div>장소: <strong>경기 수원컨벤션센터</strong></div><div>수원권 신혼여행 특가</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/reveweddingH02/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+
+    <article class="card" data-date="1219" data-region="인천·경기">
+      <div class="card-top">
+        <div class="badges"><span class="badge date">12.19(토)~20(일)</span><span class="badge">웨딩박람회</span></div>
+        <h2>롯데백화점 안양평촌점 웨딩박람회</h2>
+        <div class="meta"><div>장소: <strong>경기 안양 평촌 롯데백화점</strong></div><div>안양·과천·군포권 혼수·웨딩</div></div>
+      </div>
+      <a class="cta" href="https://ad.cpaad.co.kr/weddingplus14/ysjkjh2000">무료 초대장 신청하기</a>
+    </article>
+  </main>
+  <div class="empty" id="emptyMsg">선택한 조건에 맞는 박람회가 없습니다.</div>
+
+  <footer class="footer">
+    최신 업데이트: 2026년 12월 11일 기준 · 일정 및 장소는 주최 측 사정에 따라 변동될 수 있습니다.
+  </footer>
+</div>
+
+<script>
+let activeDate = "all";
+let activeRegion = "all";
+const cards = Array.from(document.querySelectorAll("#fairGrid .card"));
+const countLine = document.getElementById("countLine");
+const emptyMsg = document.getElementById("emptyMsg");
+
+function applyFilter() {
+  let shown = 0;
+  cards.forEach(c => {
+    const ok = (activeDate === "all" || c.dataset.date === activeDate) &&
+               (activeRegion === "all" || c.dataset.region === activeRegion);
+    c.classList.toggle("is-hidden", !ok);
+    if (ok) shown++;
+  });
+  countLine.textContent = `총 ${shown}개의 박람회`;
+  emptyMsg.classList.toggle("show", shown === 0);
+}
+
+document.getElementById("dateTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  activeDate = btn.dataset.date;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+  applyFilter();
+});
+
+document.getElementById("regionTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".region-btn");
+  if (!btn) return;
+  activeRegion = btn.dataset.region;
+  document.querySelectorAll(".region-btn").forEach(b => b.classList.toggle("active", b === btn));
+  applyFilter();
+});
+</script>
+</body>
+</html>
